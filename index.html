@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Shivprasad!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .confetti-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+
+        z-index: 3;
+      }
+
+      .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: #fff;
+        opacity: 0.8;
+        animation: fall 5s linear infinite, sway 2s ease-in-out infinite;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-100%);
+        }
+        100% {
+          transform: translateY(100vh);
+        }
+      }
+
+      @keyframes sway {
+        0% {
+          transform: translateX(0);
+        }
+        50% {
+          transform: translateX(20px);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+    </style>
+    <style>
+      /* Birthday Background */
+      .bg-white {
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+        background-size: 400% 400%;
+        animation: gradientAnimation 1s ease infinite;
+        position: relative;
+      }
+
+      /* Gradient animation */
+      @keyframes gradientAnimation {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Confetti effect */
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("confetti.jpg");
+        background-size: cover;
+        background-repeat: no-repeat;
+        opacity: 0.3;
+        z-index: 1;
+      }
+
+      /* Ensure content stays above the background */
+      .bg-white {
+        position: relative;
+        z-index: 2;
+      }
+    </style>
+    <style>
+      .glow {
+        text-shadow: 0 0 10px #ff9a9e, 0 0 20px #fad0c4, 0 0 30px #fbc2eb;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex items-center justify-center">
+    <div class="bg-white shadow-lg rounded-lg p-8 max-w-md text-center">
+      <h1 class="text-5xl font-extrabold text-pink-600 mb-4 glow">
+        Happy Birthday Shivprasad! 🎉
+      </h1>
+      <p class="text-xl text-gray-800 mb-6">
+        Wishing you a day filled with love, laughter, and all your favorite
+        things.
+      </p>
+      <img
+        src="shiv.jpg"
+        alt="Birthday Celebration"
+        class="rounded-lg mx-auto mb-6"
+      />
+      <div id="countdown" class="text-2xl font-bold text-blue-600 mb-6"></div>
+      <button
+        id="celebrateBtn"
+        class="bg-pink-500 text-white px-6 py-2 rounded-lg hover:bg-pink-600 transition"
+      >
+        Celebrate Now!
+      </button>
+    </div>
+  </body>
+  <script>
+    function createConfetti() {
+      const confettiContainer = document.createElement("div");
+      confettiContainer.classList.add("confetti-container");
+      document.body.appendChild(confettiContainer);
+
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.animationDuration = Math.random() * 3 + 2 + "s";
+        confetti.style.backgroundColor =
+          "hsl(" + Math.random() * 360 + ", 100%, 70%)";
+        confettiContainer.appendChild(confetti);
+      }
+    }
+
+    createConfetti();
+  </script>
+  <script>
+    const celebrateBtn = document.getElementById("celebrateBtn");
+    celebrateBtn.addEventListener("click", () => {
+      const audio = new Audio("happy-birthday-314197.mp3");
+      audio.play();
+      alert(
+        "🎉Happy Birthday, bro! Another year older, wiser, and one step closer.You're out there in Bengaluru living the BTech CS life—basically friends, code, and chaos. But today, pause the semicolon errors and treat yourself like the main character you are.May your Wi-Fi be strong, your code compile on the first try, and your professors go easy on the assignments.Party hard, laugh louder, and don’t forget—birthdays only come once a year. Much love, From Zameer🎉"
+      );
+    });
+  </script>
+  <script>
+    // Set the target date to today at 12:00 AM (15th April)
+    const now = new Date();
+    const targetDate = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate() + 1,
+      0,
+      0,
+      0
+    ).getTime(); // 12:00 AM of the next day
+
+    const countdownElement = document.getElementById("countdown");
+
+    function updateCountdown() {
+      const currentTime = new Date().getTime(); // Get current time from the user's device
+      const distance = targetDate - currentTime;
+
+      const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+      );
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownElement.innerHTML = `${hours}h ${minutes}m ${seconds}s`;
+
+      if (distance < 0) {
+        clearInterval(timer);
+        countdownElement.innerHTML = "🎉 It's Your Birthday! 🎉";
+        const audio = new Audio("happy-birthday-314197.mp3");
+        audio.play();
+      }
+    }
+
+    const timer = setInterval(updateCountdown, 1000);
+  </script>
+</html>
